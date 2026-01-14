@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Movie } from "../types";
+import { extractYearFromReleaseDate } from "../utils";
 
 interface MovieCardProps {
   movie: Movie;
@@ -8,9 +9,7 @@ interface MovieCardProps {
 export const MovieCard: React.FC<MovieCardProps> = ({ movie }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const releaseYear = movie.release_date
-    ? movie.release_date.split("/")[2] || "N/A"
-    : "N/A";
+  const releaseYear = extractYearFromReleaseDate(movie.release_date);
 
   return (
     <div
