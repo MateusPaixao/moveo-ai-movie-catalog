@@ -9,6 +9,10 @@ A modern, client-side movie discovery application built with React and Tailwind 
 - **Movie Details** – Click any movie to expand and view additional information including cast lists
 - **Responsive Design** – Optimized for all screen sizes with smooth animations
 
+<img width="1434" height="812" alt="image" src="https://github.com/user-attachments/assets/88e3b40e-8169-463b-a660-0c9ea0231804" />
+<img width="1434" height="812" alt="image" src="https://github.com/user-attachments/assets/bd4040be-dcde-47ba-8c1c-ddcaf4211913" />
+
+
 ## Tech Stack
 
 - React 19
