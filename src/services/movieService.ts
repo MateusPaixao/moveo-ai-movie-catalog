@@ -26,6 +26,7 @@ export const fetchAllMovies = async (): Promise<Movie[]> => {
       }
 
       // Check if there are more pages
+      // TODO: Since the API is mocked and has 500 pages, limit to 5 pages for demonstration and less loading
       //   if (data.current_page >= data.last_page) {
       if (data.current_page >= 5) {
         hasMorePages = false;
