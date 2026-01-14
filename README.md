@@ -71,3 +71,5 @@ src/
 ## License
 
 MIT
+
+[![Unit tests](https://github.com/MateusPaixao/moveo-ai-movie-catalog/actions/workflows/tests.yml/badge.svg)](https://github.com/MateusPaixao/moveo-ai-movie-catalog/actions/workflows/tests.yml)
