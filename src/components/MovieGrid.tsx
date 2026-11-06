@@ -5,12 +5,18 @@ interface MovieGridProps {
   movies: Movie[];
   isLoading: boolean;
   error?: Error | null;
+  isLoadingMore?: boolean;
+  hasMore?: boolean;
+  sentinelRef?: React.RefObject<HTMLDivElement>;
 }
 
 export const MovieGrid: React.FC<MovieGridProps> = ({
   movies,
   isLoading,
   error,
+  isLoadingMore = false,
+  hasMore = false,
+  sentinelRef,
 }) => {
   if (isLoading) {
     return (
@@ -46,10 +52,29 @@ export const MovieGrid: React.FC<MovieGridProps> = ({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {movies.map((movie) => (
-        <MovieCard key={movie.id} movie={movie} />
-      ))}
-    </div>
+    <>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {movies.map((movie) => (
+          <MovieCard key={movie.id} movie={movie} />
+        ))}
+      </div>
+
+      {/* Sentinel element for infinite scroll */}
+      {hasMore && (
+        <div
+          ref={sentinelRef}
+          className="flex items-center justify-center py-12 col-span-full"
+        >
+          {isLoadingMore && (
+            <div className="text-center">
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+              <p className="mt-2 text-gray-600 text-sm">
+                Loading more movies...
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+    </>
   );
 };
